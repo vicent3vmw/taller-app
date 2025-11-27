@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fichas - Gestión de Taller</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M19 13C19 15.7614 16.7614 18 14 18C11.2386 18 9 15.7614 9 13C9 10.2386 11.2386 8 14 8C16.7614 8 19 10.2386 19 13Z"
+                            stroke="white" stroke-width="2" />
+                        <path d="M4 13L9 13" stroke="white" stroke-width="2" stroke-linecap="round" />
+                        <path d="M14 8L12 3" stroke="white" stroke-width="2" stroke-linecap="round" />
+                        <path d="M19 13L22 13" stroke="white" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <h2>MotoTaller</h2>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="/" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    Inicio
+                </a>
+                <a href="fichas.html" class="nav-item active">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M14 2v6h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M16 13H8" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M16 17H8" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M10 9H8" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    Fichas Clientes
+                </a>
+                <a href="clientes.html" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    Clientes
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">T</div>
+                    <div class="user-details">
+                        <span class="user-name" id="userNameDisplay">Taller</span>
+                        <span class="user-role">Admin</span>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="logout-btn" title="Cerrar Sesión">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M16 17l5-5-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1>Fichas de Clientes</h1>
+            </header>
+
+            <div class="content-grid">
+                <section class="card search-card">
+                    <div class="card-header">
+                        <h2>Buscar Fichas</h2>
+                    </div>
+                    <div class="search-container">
+                        <div class="input-group full-width">
+                            <label for="searchInput">Buscar por Patente, Modelo o Cliente</label>
+                            <div style="display: flex; gap: 1rem;">
+                                <input type="text" id="searchInput" placeholder="Ingrese término de búsqueda..."
+                                    style="flex: 1;">
+                                <button id="searchBtn" class="btn-primary" style="width: auto;">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                    Buscar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div id="fichasGrid" class="fichas-list" style="margin-top: 2rem;">
+                    <!-- Las fichas se cargarán aquí -->
+                </div>
+
+                <div id="searchEmptyState" class="empty-state hidden">
+                    <p>Ingrese un término para buscar o vea las fichas recientes.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de Ficha de Trabajo -->
+    <div id="fichaModal" class="modal hidden">
+        <div class="modal-content modal-ficha">
+            <div class="modal-header no-print">
+                <h3>Ficha de Trabajo</h3>
+                <div style="display: flex; gap: 1rem;">
+                    <button onclick="window.print()" class="btn-primary btn-sm">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M6 14h12v8H6z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                        Imprimir
+                    </button>
+                    <button class="close-modal close-ficha">&times;</button>
+                </div>
+            </div>
+
+            <div id="fichaContent" class="ficha-content">
+                <!-- El contenido se cargará dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <script src="fichas.js"></script>
+</body>
+
+</html>

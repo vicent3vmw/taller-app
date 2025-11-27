@@ -1,0 +1,10 @@
+node_modules/
+taller.db
+*.log
+.env
+.DS_Store
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
